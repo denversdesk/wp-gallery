@@ -1,0 +1,32 @@
+.thumb-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.thumb-scroll::-webkit-scrollbar-track {
+    background: #2d2d2d;
+}
+
+.thumb-scroll::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+.thumb-scroll::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+/* Custom Overlay Color Override */
+.bg-primary\/80 {
+    background-color: rgba(99, 38, 0, 0.8) !important;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
