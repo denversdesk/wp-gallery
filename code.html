@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SuPWR Interactive Media Gallery</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Roboto:wght@300;400;500;700&amp;family=Material+Icons&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FF914D", // Updated to vibrant orange
+                        secondary: "#D4AF37",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#121212",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1E1E1E",
+                        "overlay-dark": "rgba(0, 0, 0, 0.85)",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        sans: ["Roboto", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "1rem",
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        .thumb-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .thumb-scroll::-webkit-scrollbar-track {
+            background: #2d2d2d;
+        }
+
+        .thumb-scroll::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+
+        .thumb-scroll::-webkit-scrollbar-thumb:hover {
+            background: #777;
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        /* Custom Overlay Color Override */
+        .bg-primary\/80 {
+            background-color: rgba(99, 38, 0, 0.8) !important;
+        }
+
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-200 font-sans antialiased min-h-screen flex flex-col transition-colors duration-300">
+    <header class="bg-primary text-white shadow-md relative z-20">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <div class="text-3xl font-bold font-display tracking-tight flex items-center">
+                        <span class="text-white mr-1">
+                            <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M21.9 14.2c-0.3-0.5-0.9-0.8-1.5-0.7l-0.8 0.1c-0.3-1-1.2-1.7-2.3-1.7-0.1 0-0.3 0-0.4 0.1-0.2-1-1.1-1.8-2.2-1.8-0.3 0-0.6 0.1-0.8 0.2V5.5c0-1.4-1.1-2.5-2.5-2.5S8.9 4.1 8.9 5.5v5.8L7.2 9.8C6.9 9.5 6.4 9.3 5.9 9.4c-0.8 0.1-1.4 0.8-1.4 1.6 0 0.3 0.1 0.7 0.3 0.9l4.6 7.4c0.6 1 1.7 1.6 2.9 1.6h5.8c1.6 0 3-1.3 3-3 0-0.7-0.3-1.4-0.7-1.9 0.8-0.5 1.4-1.3 1.5-2.2 0.1-0.6-0.1-1.1-0.4-1.6z">
+                                </path>
+                            </svg>
+                        </span>
+                        <span>SuPWR</span>
+                    </div>
+                </div>
+                <nav class="hidden lg:flex h-full">
+                    <div class="group relative h-full flex items-center px-4 hover:bg-white/10 cursor-pointer">
+                        <span class="font-medium mr-1">Our work</span>
+                        <span class="material-icons text-sm">expand_more</span>
+                    </div>
+                    <div
+                        class="group relative h-full flex items-center px-4 hover:bg-white/10 cursor-pointer border-l border-white/10">
+                        <span class="font-medium mr-1">Where we work</span>
+                        <span class="material-icons text-sm">expand_more</span>
+                    </div>
+                    <div
+                        class="group relative h-full flex items-center px-4 hover:bg-white/10 cursor-pointer border-l border-white/10">
+                        <span class="font-medium">Struggles</span>
+                    </div>
+                    <div
+                        class="group relative h-full flex items-center px-4 hover:bg-white/10 cursor-pointer border-l border-white/10 font-bold">
+                        <span class="font-medium mr-1">Latest</span>
+                        <span class="material-icons text-sm">expand_more</span>
+                    </div>
+                    <div
+                        class="group relative h-full flex items-center px-4 hover:bg-white/10 cursor-pointer border-l border-white/10">
+                        <span class="font-medium">Who we are</span>
+                    </div>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button class="hover:text-black transition-colors">
+                        <span class="material-icons">search</span>
+                    </button>
+                    <button class="hover:text-black transition-colors" id="theme-toggle">
+                        <span class="material-icons dark:hidden">dark_mode</span>
+                        <span class="material-icons hidden dark:block">light_mode</span>
+                    </button>
+                    <button class="lg:hidden">
+                        <span class="material-icons">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow container mx-auto px-4 py-8 lg:px-8">
+        <h1
+            class="text-3xl md:text-4xl font-display font-bold text-primary dark:text-white mb-8 border-b-2 border-primary inline-block pb-2">
+            Media Gallery</h1>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="gallery-grid">
+            <!-- Item 1: Image -->
+            <div class="gallery-item relative aspect-square overflow-hidden rounded-lg shadow-md cursor-pointer group bg-gray-200 dark:bg-gray-800"
+                data-type="image"
+                data-src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0cFKLi1Qk1yF3E-KHFMZ_oNkSHJC2wrJz9DMhAyKNc5LfSFEX6kA5TE3DNewpqdNHSdXbij5C0sBTd6uANH8Cf34tP10c7W3Pi-SI--GeMP5GDVjq-BbwHAHrmao74CgKLbH9FtUq7xriSqWq0utm_Npf2vqbzOA-EmS6vZdLiwdp3ioZt66CmzjlaUgdIzXIOH6Gj6VJu115RL-cO-fJ6xR3DL9Ca5Rj-gKwtcDKnjUwxDvVHF-QpvZ0HW3gHeXjB4LHAMVvH392"
+                data-thumb="https://lh3.googleusercontent.com/aida-public/AB6AXuA0cFKLi1Qk1yF3E-KHFMZ_oNkSHJC2wrJz9DMhAyKNc5LfSFEX6kA5TE3DNewpqdNHSdXbij5C0sBTd6uANH8Cf34tP10c7W3Pi-SI--GeMP5GDVjq-BbwHAHrmao74CgKLbH9FtUq7xriSqWq0utm_Npf2vqbzOA-EmS6vZdLiwdp3ioZt66CmzjlaUgdIzXIOH6Gj6VJu115RL-cO-fJ6xR3DL9Ca5Rj-gKwtcDKnjUwxDvVHF-QpvZ0HW3gHeXjB4LHAMVvH392"
+                data-title="Study Circle" data-subtitle="Gadap Town, Karachi"
+                data-desc="Members of the Home-based Women Workers Federation (HBWWF) are seen laughing while exchanging experiences after a study circle held in Gadap town, Karachi, Pakistan, in September 2021. Study circles play an important role in strengthening the movement's ideology."
+                data-credit="Comrade Aqib Hussain, NTUF">
+                <img alt="Women sitting in a circle discussing"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0cFKLi1Qk1yF3E-KHFMZ_oNkSHJC2wrJz9DMhAyKNc5LfSFEX6kA5TE3DNewpqdNHSdXbij5C0sBTd6uANH8Cf34tP10c7W3Pi-SI--GeMP5GDVjq-BbwHAHrmao74CgKLbH9FtUq7xriSqWq0utm_Npf2vqbzOA-EmS6vZdLiwdp3ioZt66CmzjlaUgdIzXIOH6Gj6VJu115RL-cO-fJ6xR3DL9Ca5Rj-gKwtcDKnjUwxDvVHF-QpvZ0HW3gHeXjB4LHAMVvH392" />
+                <div
+                    class="overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-6 text-center">
+                    <span class="material-icons text-4xl mb-2">zoom_in</span>
+                    <p class="text-sm font-medium mb-1">Study Circle</p>
+                    <p class="text-xs opacity-80 line-clamp-3 px-4">Members of the Home-based Women Workers Federation
+                        (HBWWF) are seen laughing while exchanging experiences after a study circle held in Gadap town,
+                        Karachi, Pakistan, in September 2021. Study circles play an important role in strengthening the
+                        movement's ideology.</p>
+                </div>
+            </div>
+
+            <!-- Item 2: Video -->
+            <div class="gallery-item relative aspect-square overflow-hidden rounded-lg shadow-md cursor-pointer group bg-gray-200 dark:bg-gray-800"
+                data-type="video" data-src="https://www.youtube.com/embed/wDchsz8nmbo?autoplay=1"
+                data-thumb="https://lh3.googleusercontent.com/aida-public/AB6AXuAVRPUOQvIzRbyf4SKR4cv9TKjyxwlyJBROoTOjAj4Bw5RLA3TUeHgRE5JPUlh2axXPXDw4Q5z2ygZIoPBkj4XTzOj-RpkmWq4jRDhogaDflUtQVQp4QZKUAzkSXVT7KsKyGEIcnBb5iupfJwY_liDcWlLkMxz0_0dYk5ATs3W0VOXtshFRjYYV51oQS2UK3HeKMPq4fJSg-qmNzO-3lt1ovxsO6P36pzd9OqrM2omRL9BPohmcXa-OSOFH9i_Hvu0cK0ETUCciC8Lg"
+                data-title="Workers Bargain" data-subtitle="HBWWF Documentary"
+                data-desc="This documentary highlights the struggles and triumphs of the Home-Based Women Workers Federation. Witness the power of collective bargaining and solidarity."
+                data-credit="HBWWF Archive">
+                <img alt="Woman smiling amidst colorful fabrics"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVRPUOQvIzRbyf4SKR4cv9TKjyxwlyJBROoTOjAj4Bw5RLA3TUeHgRE5JPUlh2axXPXDw4Q5z2ygZIoPBkj4XTzOj-RpkmWq4jRDhogaDflUtQVQp4QZKUAzkSXVT7KsKyGEIcnBb5iupfJwY_liDcWlLkMxz0_0dYk5ATs3W0VOXtshFRjYYV51oQS2UK3HeKMPq4fJSg-qmNzO-3lt1ovxsO6P36pzd9OqrM2omRL9BPohmcXa-OSOFH9i_Hvu0cK0ETUCciC8Lg" />
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div class="bg-black/30 rounded-full p-2 backdrop-blur-sm">
+                        <span class="material-icons text-white text-4xl">play_circle_filled</span>
+                    </div>
+                </div>
+                <div
+                    class="overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-6 text-center">
+                    <span class="material-icons text-4xl mb-2">play_arrow</span>
+                    <p class="text-sm font-medium mb-1">Workers Bargain</p>
+                    <p class="text-xs opacity-80 line-clamp-3 px-4">This documentary highlights the struggles and
+                        triumphs of the Home-Based Women Workers Federation. Witness the power of collective bargaining
+                        and solidarity.</p>
+                </div>
+            </div>
+
+            <!-- Item 3: Image -->
+            <div class="gallery-item relative aspect-square overflow-hidden rounded-lg shadow-md cursor-pointer group bg-gray-200 dark:bg-gray-800"
+                data-type="image"
+                data-src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLqb3xJG1QkTvHIJKgbHwms5lbUTIPWOyJGS05zMSmM3sdOAX130vyoRJPrr5uaNiPsEI0qE3Y9Pz7RM_EkKojxF0MVtjU4t0LEJbmHIKFB7qxNmUz4r-P-LbZ_tWw8sQYnBt4_nWH0QkD59F3getcR3h45FWCYVxiH30t9YtfO2kYpFRbWl-C455GVf2qEIsgWv4S6DDD0fZfWphTpw9qZh3cnHXVqFdtFBAeMvdMBeQmmrSNO3pD-SK4dLx85XRh-aMw6Kb4w6E5"
+                data-thumb="https://lh3.googleusercontent.com/aida-public/AB6AXuDLqb3xJG1QkTvHIJKgbHwms5lbUTIPWOyJGS05zMSmM3sdOAX130vyoRJPrr5uaNiPsEI0qE3Y9Pz7RM_EkKojxF0MVtjU4t0LEJbmHIKFB7qxNmUz4r-P-LbZ_tWw8sQYnBt4_nWH0QkD59F3getcR3h45FWCYVxiH30t9YtfO2kYpFRbWl-C455GVf2qEIsgWv4S6DDD0fZfWphTpw9qZh3cnHXVqFdtFBAeMvdMBeQmmrSNO3pD-SK4dLx85XRh-aMw6Kb4w6E5"
+                data-title="Public Rally" data-subtitle="Voices for Rights"
+                data-desc="A massive public rally demanding equal rights and fair wages. The energy of the crowd is palpable as they march through the city streets."
+                data-credit="Press Photographer">
+                <img alt="Protest march with red flags"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLqb3xJG1QkTvHIJKgbHwms5lbUTIPWOyJGS05zMSmM3sdOAX130vyoRJPrr5uaNiPsEI0qE3Y9Pz7RM_EkKojxF0MVtjU4t0LEJbmHIKFB7qxNmUz4r-P-LbZ_tWw8sQYnBt4_nWH0QkD59F3getcR3h45FWCYVxiH30t9YtfO2kYpFRbWl-C455GVf2qEIsgWv4S6DDD0fZfWphTpw9qZh3cnHXVqFdtFBAeMvdMBeQmmrSNO3pD-SK4dLx85XRh-aMw6Kb4w6E5" />
+                <div
+                    class="overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-6 text-center">
+                    <span class="material-icons text-4xl mb-2">zoom_in</span>
+                    <p class="text-sm font-medium mb-1">Public Rally</p>
+                    <p class="text-xs opacity-80 line-clamp-3 px-4">A massive public rally demanding equal rights and
+                        fair wages. The energy of the crowd is palpable as they march through the city streets.</p>
+                </div>
+            </div>
+
+            <!-- Item 4: Image -->
+            <div class="gallery-item relative aspect-square overflow-hidden rounded-lg shadow-md cursor-pointer group bg-gray-200 dark:bg-gray-800"
+                data-type="image"
+                data-src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe3T9ZyTxmmbSJBUFtZZhALBQgLcDJESlf04vLIAeQp5-55ovFGvnueJJAX-PsaZ6PdJRyv5bdpaQug12Z5qa6l9_TtEGcGsgkAI4z2ezjPxIlzVrqjYFDSmQU0xN-xBXZmI-ex0kqJ2DeB41-jfozs1M-g236nCWS-ZIM_eiOYDd3gwIhk4tnnuk8FH88l7TCQvGjCWa3xfSNcl0Lwag7b1Hgx4UN3qM50-qMXj18pIhkSCydh9kryUt6lU2g_GHu002-Xw-_hT3s"
+                data-thumb="https://lh3.googleusercontent.com/aida-public/AB6AXuDe3T9ZyTxmmbSJBUFtZZhALBQgLcDJESlf04vLIAeQp5-55ovFGvnueJJAX-PsaZ6PdJRyv5bdpaQug12Z5qa6l9_TtEGcGsgkAI4z2ezjPxIlzVrqjYFDSmQU0xN-xBXZmI-ex0kqJ2DeB41-jfozs1M-g236nCWS-ZIM_eiOYDd3gwIhk4tnnuk8FH88l7TCQvGjCWa3xfSNcl0Lwag7b1Hgx4UN3qM50-qMXj18pIhkSCydh9kryUt6lU2g_GHu002-Xw-_hT3s"
+                data-title="Leadership Summit" data-subtitle="New Delhi Chapter"
+                data-desc="Leaders from various chapters gathering in New Delhi to discuss future strategies and policy changes."
+                data-credit="SuPWR Media Team">
+                <img alt="Two women speaking at a podium"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe3T9ZyTxmmbSJBUFtZZhALBQgLcDJESlf04vLIAeQp5-55ovFGvnueJJAX-PsaZ6PdJRyv5bdpaQug12Z5qa6l9_TtEGcGsgkAI4z2ezjPxIlzVrqjYFDSmQU0xN-xBXZmI-ex0kqJ2DeB41-jfozs1M-g236nCWS-ZIM_eiOYDd3gwIhk4tnnuk8FH88l7TCQvGjCWa3xfSNcl0Lwag7b1Hgx4UN3qM50-qMXj18pIhkSCydh9kryUt6lU2g_GHu002-Xw-_hT3s" />
+                <div
+                    class="overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-6 text-center">
+                    <span class="material-icons text-4xl mb-2">zoom_in</span>
+                    <p class="text-sm font-medium mb-1">Leadership Summit</p>
+                    <p class="text-xs opacity-80 line-clamp-3 px-4">Leaders from various chapters gathering in New Delhi
+                        to discuss future strategies and policy changes.</p>
+                </div>
+            </div>
+
+            <!-- Item 5: HTML Content (Treated as Image for cover, but specific display) 
+     Ideally for a gallery, we want a consistent image src. 
+     I'll mock a "poster" image for the thumbnail-strip logic, but keep the div display in grid. -->
+            <div class="gallery-item relative aspect-square overflow-hidden rounded-lg shadow-md cursor-pointer group bg-gray-200 dark:bg-gray-800"
+                data-type="image" data-src="https://placehold.co/600x600/7D3300/FFFFFF?text=Hamara+Haq"
+                data-thumb="https://placehold.co/100x100/7D3300/FFFFFF?text=H" data-title="Hamara Haq"
+                data-subtitle="(Our Rights, Our Voice)"
+                data-desc="Poster for the 'Hamara Haq' campaign, advocating for the fundamental rights of workers across the region."
+                data-credit="Design Team">
+                <div class="w-full h-full flex items-center justify-center text-white"
+                    style="background-color: #7D3300;">
+                    <div class="text-center p-8">
+                        <h3 class="text-2xl font-display font-bold mb-2 text-white">Hamara Haq</h3>
+                        <p class="text-sm opacity-90 text-white">(Our Rights, Our Voice)</p>
+                    </div>
+                </div>
+                <div
+                    class="overlay absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-6 text-center">
+                    <span class="material-icons text-4xl mb-2">zoom_in</span>
+                    <p class="text-sm font-medium mb-1">Campaign Poster</p>
+                    <p class="text-xs opacity-80 line-clamp-3 px-4">Poster for the 'Hamara Haq' campaign, advocating for
+                        the fundamental rights of workers across the region.</p>
+                </div>
+            </div>
+
+            <!-- Item 6: Image -->
+            <div class="gallery-item relative aspect-square overflow-hidden rounded-lg shadow-md cursor-pointer group bg-gray-200 dark:bg-gray-800"
+                data-type="image"
+                data-src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbn-zNWUq5VmxC1YAdhlHYbIeo6j_SUn9Re5CSovhUZUstIDqDhGCvRqDg8Lr1He2WwKTKlNOCGYx5VdQn3MuigeeExpxZL8thcMZoLGQMrFtwSv7CwboBHq00iwfzGYYIuJcZ7rEp6wKy_mc1nJrslCJDx0Ya6kS0kDQR77cA5C42eUy7V44T-mL8hX1ndWT1Dx0Sgdn6WmgU3eO7MPE5N7ckCK_V5OOWFNOnqepIQjmelH2t4lWgn8RESVKsruVpF3vkumuDoZoK"
+                data-thumb="https://lh3.googleusercontent.com/aida-public/AB6AXuCbn-zNWUq5VmxC1YAdhlHYbIeo6j_SUn9Re5CSovhUZUstIDqDhGCvRqDg8Lr1He2WwKTKlNOCGYx5VdQn3MuigeeExpxZL8thcMZoLGQMrFtwSv7CwboBHq00iwfzGYYIuJcZ7rEp6wKy_mc1nJrslCJDx0Ya6kS0kDQR77cA5C42eUy7V44T-mL8hX1ndWT1Dx0Sgdn6WmgU3eO7MPE5N7ckCK_V5OOWFNOnqepIQjmelH2t4lWgn8RESVKsruVpF3vkumuDoZoK"
+                data-title="Solidarity Network" data-subtitle="Hyderabad Meeting"
+                data-desc="Community members coming together in Hyderabad to establish a support network for women facing workplace harassment."
+                data-credit="Regional Cord.">
+                <img alt="Women gathering holding signs"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbn-zNWUq5VmxC1YAdhlHYbIeo6j_SUn9Re5CSovhUZUstIDqDhGCvRqDg8Lr1He2WwKTKlNOCGYx5VdQn3MuigeeExpxZL8thcMZoLGQMrFtwSv7CwboBHq00iwfzGYYIuJcZ7rEp6wKy_mc1nJrslCJDx0Ya6kS0kDQR77cA5C42eUy7V44T-mL8hX1ndWT1Dx0Sgdn6WmgU3eO7MPE5N7ckCK_V5OOWFNOnqepIQjmelH2t4lWgn8RESVKsruVpF3vkumuDoZoK" />
+                <div
+                    class="overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-6 text-center">
+                    <span class="material-icons text-4xl mb-2">zoom_in</span>
+                    <p class="text-sm font-medium mb-1">Solidarity Network</p>
+                    <p class="text-xs opacity-80 line-clamp-3 px-4">Community members coming together in Hyderabad to
+                        establish a support network for women facing workplace harassment.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center text-sm mt-12 dark:bg-black">
+        <p>© 2023 SuPWR. All rights reserved.</p>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div class="fixed inset-0 z-50 invisible opacity-0 transition-opacity duration-300 ease-in-out bg-black/95 flex flex-col"
+        id="lightbox">
+        <button class="absolute top-4 right-4 text-gray-400 hover:text-primary z-50 p-2" id="lightbox-close">
+            <span class="material-icons text-3xl">close</span>
+        </button>
+        <div class="absolute top-4 right-16 flex flex-col space-y-4 z-50">
+            <button class="text-gray-400 hover:text-primary p-2" title="Toggle Info" id="lightbox-info-btn">
+                <span class="material-icons text-2xl">info</span>
+            </button>
+        </div>
+
+        <!-- Main Content Area -->
+        <div
+            class="flex-grow flex items-center justify-center relative w-full h-full px-4 lg:px-12 pb-28 pt-4 overflow-hidden">
+            <!-- Prev Button -->
+            <button class="absolute left-2 lg:left-4 text-gray-400 hover:text-primary p-2 focus:outline-none group z-40"
+                id="lightbox-prev">
+                <span
+                    class="material-icons text-4xl lg:text-5xl group-hover:-translate-x-1 transition-transform">chevron_left</span>
+            </button>
+
+            <!-- Media Container -->
+            <div id="lightbox-media-container"
+                class="relative w-full h-full flex items-center justify-center opacity-100 transition-opacity duration-300">
+                <!-- Image or Video will be injected here -->
+                <img id="lightbox-img" class="max-h-full max-w-full object-contain shadow-2xl hidden" src="" alt="" />
+                <iframe id="lightbox-video" class="w-full h-full max-w-[1000px] max-h-[560px] shadow-2xl hidden"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Next Button -->
+            <button
+                class="absolute right-2 lg:right-4 text-gray-400 hover:text-primary p-2 focus:outline-none group z-40"
+                id="lightbox-next">
+                <span
+                    class="material-icons text-4xl lg:text-5xl group-hover:translate-x-1 transition-transform">chevron_right</span>
+            </button>
+        </div>
+
+        <!-- Description Panel (Floating) -->
+        <div id="lightbox-desc-panel"
+            class="bg-white dark:bg-surface-dark border-t border-gray-200 dark:border-gray-700 p-4 absolute bottom-[100px] left-0 w-full shadow-lg transition-all duration-300 transform translate-y-[100%] opacity-0 z-40">
+            <div class="container mx-auto flex justify-between items-start">
+                <div class="max-w-3xl">
+                    <div class="flex items-center space-x-2 mb-1">
+                        <span class="material-icons text-sm text-gray-500">copyright</span>
+                        <span class="text-xs font-bold uppercase text-gray-500 tracking-wide"
+                            id="lightbox-credit"></span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1" id="lightbox-title"></h3>
+                    <p class="text-gray-800 dark:text-gray-200 text-sm leading-relaxed" id="lightbox-desc"></p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                    onclick="toggleDescription()">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Thumbnails Strip -->
+        <div
+            class="h-[100px] w-full bg-black border-t border-gray-800 flex items-center justify-center z-50 flex-shrink-0">
+            <div class="w-full max-w-6xl px-8 relative">
+                <button class="absolute left-0 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
+                    id="thumbs-scroll-left">
+                    <span class="material-icons">chevron_left</span>
+                </button>
+                <div class="flex space-x-2 overflow-x-auto thumb-scroll py-2 px-1 scroll-smooth"
+                    id="lightbox-thumbnails">
+                    <!-- Thumbnails injected via JS -->
+                </div>
+                <button class="absolute right-0 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
+                    id="thumbs-scroll-right">
+                    <span class="material-icons">chevron_right</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+        });
+
+        // Gallery Logic
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxMediaContainer = document.getElementById('lightbox-media-container');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxVideo = document.getElementById('lightbox-video');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        const lightboxCredit = document.getElementById('lightbox-credit');
+        const lightboxDescPanel = document.getElementById('lightbox-desc-panel');
+        const lightboxThumbnails = document.getElementById('lightbox-thumbnails');
+
+        let currentIndex = 0;
+        let isDescVisible = false; // Hidden by default
+
+        // Initialize Thumbnails
+        function initThumbnails() {
+            lightboxThumbnails.innerHTML = '';
+            galleryItems.forEach((item, index) => {
+                const thumbSrc = item.getAttribute('data-thumb');
+                const thumbDiv = document.createElement('div');
+
+                // Styles:
+                // Base: flex-shrink-0 w-20 h-16 cursor-pointer transition-all duration-200 border-primary
+                // State dependent:
+                // Active: border-4 opacity-100 scale-110 z-10
+                // Inactive: border opacity-50 hover:opacity-100 hover:scale-110 hover:border-4
+
+                const isActive = index === currentIndex;
+                const activeClass = 'border-4 opacity-100 scale-110 z-10';
+                const inactiveClass = 'border opacity-50 hover:opacity-100 hover:scale-110 hover:border-4';
+
+                thumbDiv.className = `flex-shrink-0 w-20 h-16 cursor-pointer transition-all duration-200 border-primary ${isActive ? activeClass : inactiveClass}`;
+
+                const img = document.createElement('img');
+                img.src = thumbSrc;
+                img.className = "w-full h-full object-cover";
+
+                thumbDiv.appendChild(img);
+                thumbDiv.onclick = () => openLightbox(index);
+                lightboxThumbnails.appendChild(thumbDiv);
+            });
+        }
+
+        // Open Lightbox
+        function openLightbox(index) {
+            currentIndex = index;
+
+            // Show lightbox with fade in
+            lightbox.classList.remove('invisible', 'opacity-0');
+            lightbox.classList.add('opacity-100');
+
+            // Init without slide
+            updateLightboxContent('none');
+            initThumbnails();
+
+            // Scroll active thumbnail
+            setTimeout(() => {
+                const activeThumb = lightboxThumbnails.children[currentIndex];
+                if (activeThumb) {
+                    activeThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            }, 100);
+        }
+
+        function updateLightboxContent(direction = 'none') {
+            const item = galleryItems[currentIndex];
+            const type = item.getAttribute('data-type');
+            const src = item.getAttribute('data-src');
+            const title = item.getAttribute('data-title');
+            const desc = item.getAttribute('data-desc');
+            const credit = item.getAttribute('data-credit');
+
+            // Logic to update DOM content
+            const updateDOM = () => {
+                // Reset Media visibility
+                lightboxImg.classList.add('hidden');
+                lightboxVideo.classList.add('hidden');
+
+                // Set source
+                if (type === 'video') {
+                    lightboxVideo.src = src;
+                    lightboxVideo.classList.remove('hidden');
+                    lightboxVideo.classList.remove('opacity-0');
+                } else {
+                    lightboxImg.src = src;
+                    lightboxImg.classList.remove('hidden');
+                    lightboxImg.classList.remove('opacity-0');
+                }
+
+                // Update Text
+                lightboxTitle.textContent = title;
+                lightboxDesc.textContent = desc;
+                lightboxCredit.textContent = credit;
+
+                // Description panel update
+                updateDescriptionPanel();
+            };
+
+            if (direction === 'none') {
+                lightboxMediaContainer.classList.add('opacity-0');
+                lightboxVideo.src = ""; // Stop previous video
+
+                setTimeout(() => {
+                    updateDOM();
+                    lightboxMediaContainer.classList.remove('opacity-0');
+                }, 100);
+
+            } else {
+                // SLIDE TRANSITION LOGIC
+                // 1. Determine direction
+                const slideOutClass = direction === 'next' ? '-translate-x-full' : 'translate-x-full';
+                const slideInStartClass = direction === 'next' ? 'translate-x-full' : '-translate-x-full';
+
+                // 2. Animate OUT current
+                lightboxMediaContainer.classList.add('transition-all', 'duration-300', 'ease-in-out', slideOutClass, 'opacity-0');
+
+                setTimeout(() => {
+                    // 3. Reset position instantly (invisible)
+                    lightboxMediaContainer.classList.remove('transition-all', 'duration-300', 'ease-in-out', slideOutClass);
+                    lightboxMediaContainer.classList.add(slideInStartClass);
+
+                    // Stop prev video logic
+                    lightboxVideo.src = "";
+
+                    // Swap content
+                    updateDOM();
+
+                    // Force browser reflow to ensure position reset matches
+                    void lightboxMediaContainer.offsetWidth;
+
+                    // 4. Animate IN new
+                    lightboxMediaContainer.classList.add('transition-all', 'duration-300', 'ease-in-out');
+                    lightboxMediaContainer.classList.remove(slideInStartClass, 'opacity-0');
+
+                }, 300); // Wait for slide-out to finish
+            }
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('opacity-100');
+            lightbox.classList.add('opacity-0'); // Fade out
+
+            setTimeout(() => {
+                lightbox.classList.add('invisible');
+                lightboxVideo.src = ""; // Stop video after fade
+                isDescVisible = false; // Reset description state on close
+                updateDescriptionPanel();
+
+                // Reset transforms/opacity for next open
+                lightboxMediaContainer.className = "relative w-full h-full flex items-center justify-center opacity-100 transition-opacity duration-300";
+            }, 300);
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % galleryItems.length;
+            updateLightboxContent('next');
+            initThumbnails();
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+            updateLightboxContent('prev');
+            initThumbnails();
+        }
+
+        function toggleDescription() {
+            isDescVisible = !isDescVisible;
+            updateDescriptionPanel();
+        }
+
+        function updateDescriptionPanel() {
+            if (isDescVisible) {
+                // Show: Translate Y 0, Opacity 1
+                lightboxDescPanel.classList.remove('translate-y-[100%]', 'opacity-0');
+            } else {
+                // Hide: Translate Y down, Opacity 0
+                lightboxDescPanel.classList.add('translate-y-[100%]', 'opacity-0');
+            }
+        }
+
+        // Event Listeners
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                openLightbox(index);
+            });
+        });
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-next').addEventListener('click', nextImage);
+        document.getElementById('lightbox-prev').addEventListener('click', prevImage);
+        document.getElementById('lightbox-info-btn').addEventListener('click', toggleDescription);
+
+        document.getElementById('thumbs-scroll-left').addEventListener('click', () => {
+            lightboxThumbnails.scrollBy({ left: -100, behavior: 'smooth' });
+        });
+        document.getElementById('thumbs-scroll-right').addEventListener('click', () => {
+            lightboxThumbnails.scrollBy({ left: 100, behavior: 'smooth' });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('invisible')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.id === 'lightbox-media-container') {
+                // Optional: closeLightbox(); 
+            }
+        });
+
+    </script>
+</body>
+
+</html>
