@@ -1,111 +1,193 @@
-# SuPWR Interactive Media Gallery
+# AMK Media Gallery - WordPress Elementor Plugin
 
-A polished, responsive, and fully interactive media gallery component built with **HTML5**, **Tailwind CSS**, and **Vanilla JavaScript**. This gallery is designed to showcase high-quality images and videos with a premium user experience, featuring smooth transitions, touch-friendly navigation, and a dynamic lightbox.
+A powerful WordPress Elementor plugin for creating interactive media galleries with images and YouTube videos. Features a beautiful lightbox with slide animations, thumbnail navigation, and responsive design.
 
-## 🌟 Features
+![Gallery Demo](screen.png)
 
--   **Responsive Grid Layout**: Adaptive grid that looks great on mobile, tablet, and desktop.
--   **Interactive Lightbox**:
-    -   **Fade & Slide Animations**: Smooth fade-in/out for the modal and directional slide transitions for navigation.
-    -   **Video Support**: Native support for YouTube embeds.
-    -   **Keyboard Navigation**: Arrow keys to navigate, Escape to close.
-    -   **Touch Friendly**: Large touch targets for buttons.
--   **Rich Content Overlays**:
-    -   **Hover Effects**: Custom dark brown overlays with text truncation on the grid.
-    -   **Details Panel**: Toggleable slide-up panel in the lightbox showing full descriptions and credits.
--   **Smart Thumbnails**:
-    -   **Active State**: The current item is highlighted with a larger scale and thick orange border.
-    -   **Auto-Scroll**: The thumbnail strip automatically scrolls to keep the active item in view.
--   **Theme Support**: Built-in support for Dark styling (via Tailwind dark mode).
+## Features
 
-## 🚀 Setup & Usage
+✨ **Mixed Media Support**
+- Upload images via WordPress Media Library
+- Embed YouTube videos with automatic thumbnail extraction
+- Supports multiple YouTube URL formats
 
-1.  **Dependencies**: The project uses [Tailwind CSS](https://tailwindcss.com/) via CDN for styling and [Google Fonts](https://fonts.google.com/) (Playfair Display, Roboto, Material Icons). No build step is required.
-    ```html
-    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
-    <link href="https://fonts.googleapis.com/css2?..." rel="stylesheet" />
-    ```
-2.  **Run**: Simply open `code.html` in any modern web browser.
+🎨 **Beautiful Lightbox**
+- Smooth slide animations between items
+- Thumbnail navigation strip
+- Info panel with descriptions and copyright
+- Keyboard navigation support
+- Responsive design for all devices
 
-## 🛠️ Configuration & Data Attributes
+⚙️ **Elementor Integration**
+- Easy-to-use repeater interface
+- Conditional controls based on media type
+- Responsive column controls
+- Customizable gap spacing
 
-The gallery relies on `data-*` attributes on the `.gallery-item` elements to populate the lightbox content dynamically.
+## Requirements
 
-### Structure
-```html
-<div class="gallery-item ..."
-     data-type="image" 
-     data-src="URL_TO_FULL_MEDIA"
-     data-thumb="URL_TO_THUMBNAIL"
-     data-title="Title Text"
-     data-subtitle="Subtitle Text"
-     data-desc="Full Description Text..."
-     data-credit="Photo Credit">
-    <!-- Grid Thumbnail Image -->
-    <img src="..." alt="..." />
-    <!-- Hover Overlay -->
-    <div class="overlay ...">...</div>
-</div>
+- WordPress 5.0 or higher
+- Elementor 3.0 or higher
+- PHP 7.0 or higher
+
+## Installation
+
+### Method 1: Upload via WordPress Admin
+
+1. Download the plugin folder
+2. Compress the `AMK Gallery` folder into a ZIP file
+3. Go to **WordPress Admin → Plugins → Add New → Upload Plugin**
+4. Choose the ZIP file and click **Install Now**
+5. Activate the plugin
+
+### Method 2: Manual Installation
+
+1. Download the plugin folder
+2. Upload the entire `AMK Gallery` folder to `/wp-content/plugins/`
+3. Go to **WordPress Admin → Plugins**
+4. Find "AMK Media Gallery" and click **Activate**
+
+## Usage
+
+### Adding the Widget to a Page
+
+1. Edit a page with **Elementor**
+2. Search for **"AMK Media Gallery"** in the widgets panel
+3. Drag the widget to your desired location
+
+### Adding Gallery Items
+
+The widget uses Elementor's repeater control to manage gallery items:
+
+#### Adding an Image
+
+1. Click **Add Item**
+2. Set **Media Type** to **Image**
+3. Click **Choose Image** to open WordPress Media Library
+4. Select your image
+5. Fill in:
+   - **Title**: The image title
+   - **Description**: A detailed description
+   - **Copyright**: Photo credit or copyright text
+
+#### Adding a YouTube Video
+
+1. Click **Add Item**
+2. Set **Media Type** to **YouTube Video**
+3. Paste the YouTube URL in **YouTube Video URL**
+4. Fill in:
+   - **Title**: The video title
+   - **Description**: A detailed description
+   - **Copyright**: Video credit or copyright text
+
+### Supported YouTube URL Formats
+
+The plugin automatically extracts video IDs from various YouTube URL formats:
+
+- `https://www.youtube.com/watch?v=VIDEO_ID`
+- `https://www.youtube.com/embed/VIDEO_ID`
+- `https://youtu.be/VIDEO_ID`
+- `https://www.youtube.com/watch?v=VIDEO_ID&other=params`
+- `https://www.youtube.com/embed/VIDEO_ID?si=other_data`
+
+The system automatically ignores unnecessary query parameters and extracts the correct video ID.
+
+## Lightbox Features
+
+### Navigation
+
+- **Click** on any gallery item to open the lightbox
+- **Arrow keys** (← →) to navigate between items
+- **Escape key** to close the lightbox
+- **Prev/Next buttons** for mouse navigation
+- **Thumbnail strip** at the bottom for quick access
+
+### Info Panel
+
+- Click the **info icon** (ⓘ) to toggle the description panel
+- View title, full description, and copyright information
+- Click the **X** or the info icon again to hide
+
+### Video Playback
+
+- YouTube videos automatically play when opened in the lightbox
+- Videos stop when navigating to another item or closing the lightbox
+- High-quality video thumbnails are automatically generated
+
+## Customization
+
+### Style Settings
+
+In the Elementor panel, you can customize:
+
+- **Columns**: Set different column counts for desktop, tablet, and mobile
+- **Gap**: Adjust spacing between gallery items
+
+### Advanced Styling
+
+For developers, you can override styles by targeting these CSS classes:
+
+- `.amk-gallery-grid` - Gallery grid container
+- `.amk-gallery-item` - Individual gallery items
+- `.amk-lightbox` - Lightbox overlay
+- `.amk-overlay` - Hover overlay (custom color: rgba(99, 38, 0, 0.8))
+
+## Screenshots
+
+### Repeater Interface
+The plugin provides an intuitive repeater interface where you can add unlimited gallery items:
+
+![Repeater Interface](Gallery%20Item%20Repeater.png)
+
+Each item can be configured as either an image or YouTube video with all necessary fields.
+
+## Technical Details
+
+### YouTube Thumbnail Generation
+
+The plugin uses YouTube's thumbnail API to automatically generate high-quality thumbnails:
+```
+https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg
 ```
 
-### Attributes Guide
+### File Structure
 
-| Attribute      | Description                                | Example Value |
-| :---           | :---                                       | :--- |
-| `data-type`    | Content type. Supports `image` or `video`. | `"image"`, `"video"` |
-| `data-src`     | Source URL for the lightbox. <br>For images: Direct image link.<br>For videos: YouTube Embed URL (e.g., `.../embed/ID?autoplay=1`). | `"https://.../image.jpg"` |
-| `data-thumb`   | URL for the small thumbnail in the bottom strip. | `"https://.../thumb.jpg"` |
-| `data-title`   | Main title shown in the lightbox. | `"Study Circle"` |
-| `data-subtitle`| Subtitle (used for context). | `"Karachi, Pakistan"` |
-| `data-desc`    | Full description text. Shown in the info panel. | `"Members of the..."` |
-| `data-credit`  | Media credit/source. | `"Photo by..."` |
+```
+AMK Gallery/
+├── amk-media-gallery.php          # Main plugin file
+├── widgets/
+│   └── class-amk-gallery-widget.php # Elementor widget class
+├── assets/
+│   ├── css/
+│   │   └── gallery-style.css       # Gallery styles
+│   └── js/
+│       └── gallery-script.js       # Lightbox functionality
+├── README.md                        # This file
+└── LICENSE                          # License file
+```
 
-## 🎨 Styling
+## Browser Compatibility
 
-### Tailwind Configuration
-The custom color palette is defined in the Tailwind config script within `code.html`:
--   `primary`: `#FF914D` (Orange)
--   `surface-dark`: `#1E1E1E` (Dark Grey for info panel)
--   `overlay-dark`: `rgba(0, 0, 0, 0.85)`
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
 
-### Custom CSS
-Specific overrides are added in the `<style>` block:
--   **Thumbnails**: Custom scrollbar styling for a sleek look.
--   **Overlay Color**: `rgba(99, 38, 0, 0.8)` (Dark Brown) on hover.
-    ```css
-    .bg-primary\/80 {
-        background-color: rgba(99, 38, 0, 0.8) !important;
-    }
-    ```
--   **Line Clamp**: Webkit box utilities to truncate long text on grid overlays.
+## Support
 
-## 💻 JavaScript Logic
+For issues or feature requests, please contact the support team.
 
-The script handles all interaction logic:
+## Credits
 
-1.  **State Management**:
-    -   `currentIndex`: Tracks the active gallery item.
-    -   `isDescVisible`: Toggles the description panel visibility (Default: `false`).
+Developed by **Action Aid**
+Icons by **Google Material Icons**
 
-2.  **`openLightbox(index)`**:
-    -   Fades in the modal (`opacity-0` -> `opacity-100`).
-    -   Calls `updateLightboxContent('none')`.
-    -   Initializes thumbnails.
+## License
 
-3.  **`updateLightboxContent(direction)`**:
-    -   **Directional Slides**: Accepts `'next'`, `'prev'`, or `'none'`.
-    -   Uses CSS transforms (`translate-x-full`) to animate the current image out and the new one in from the correct side.
-    -   Updates DOM content (Title, Desc, Src) during the transition (when hidden) to ensure smooth replacement.
+This plugin is licensed under the GPL v2 or later.
 
-4.  **`initThumbnails()`**:
-    -   Generates the thumbnail strip dynamically using `data-thumb`.
-    -   **Styling**:
-        -   **Active**: `border-4 border-primary opacity-100 scale-110 z-10`.
-        -   **Inactive**: `border border-primary opacity-50`.
-        -   **Hover**: Transforms to match active style.
+---
 
-## 🤝 Credits
-
--   **Design**: SuPWR / Action Aid
--   **Icons**: Google Material Icons
--   **Photos/Content**: SuPWR Public Archive
+**Version**: 1.0.0  
+**Last Updated**: January 2026
